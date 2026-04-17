@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sewing Learning Platform</title>
+  <style>
+    body { font-family: Arial; background:#fff8f0; }
+    header { background:#ff69b4; color:white; padding:15px; text-align:center; }
+    .section { padding:20px; }
+    .box { background:white; padding:15px; margin:10px; border-radius:10px; }
+    input { padding:8px; margin:5px; width:90%; }
+    button { background:#ff69b4; color:white; padding:10px; border:none; }
+    .hidden { display:none; }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Sewing Learning Platform</h1>
+</header>
+
+<!-- LOGIN -->
+<div class="section" id="loginSection">
+  <div class="box">
+    <h2>Login</h2>
+    <input type="text" id="username" placeholder="Enter Username">
+    <input type="password" id="password" placeholder="Enter Password">
+    <button onclick="login()">Login</button>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="section hidden" id="dashboard">
+  <h2>Welcome Student 👩‍🎓</h2>
+
+  <div class="box">
+    <h3>My Courses</h3>
+    <button onclick="showCourse()">Start Basic Sewing</button>
+  </div>
+
+  <div class="box hidden" id="course">
+    <h3>Lesson 1: Introduction</h3>
+    <iframe width="300" height="200"
+      src="https://www.youtube.com/embed/VIDEO_ID">
+    </iframe>
+
+    <br><br>
+    <button onclick="getCertificate()">Get Certificate</button>
+  </div>
+
+  <div class="box hidden" id="certificate">
+    <h3>🎓 Certificate</h3>
+    <p id="certText"></p>
+  </div>
+</div>
+
+<script>
+function login() {
+  let user = document.getElementById("username").value;
+  let pass = document.getElementById("password").value;
+
+  if(user === "student" && pass === "1234") {
+    document.getElementById("loginSection").classList.add("hidden");
+    document.getElementById("dashboard").classList.remove("hidden");
+  } else {
+    alert("Wrong login!");
+  }
+}
+
+function showCourse() {
+  document.getElementById("course").classList.remove("hidden");
+}
+
+function getCertificate() {
+  let name = document.getElementById("username").value;
+  document.getElementById("certificate").classList.remove("hidden");
+  document.getElementById("certText").innerHTML =
+    "This certifies that <b>" + name + "</b> completed Sewing Course.";
+}
+</script>
+
+</body>
+</html>
